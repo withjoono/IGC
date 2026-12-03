@@ -8,12 +8,6 @@
       "**/.*",
       "**/node_modules/**"
     ],
-    "rewrites": [
-      {
-        "source": "/promo/**",
-        "destination": "/index.html"
-      }
-    ],
     "headers": [
       {
         "source": "**/index.html",
