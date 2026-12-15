@@ -40,7 +40,8 @@ export const PRERENDER_ROUTES: PrerenderRoute[] = [
   { path: "/promo/blog" },
   ...BLOG_POSTS.map((p) => ({ path: `/promo/blog/${p.slug}`, lastmod: p.updated ?? p.date })),
   { path: "/promo/consulting", lastmod: "2026-12-15" },
-  { path: "/promo/cases" },
+  { path: "/promo/cases", lastmod: "2026-12-15" },
+  { path: "/promo/checklist", lastmod: "2026-12-15" },
   { path: "/promo/consult" },
   { path: "/promo/igcclass" },
   { path: "/promo/igcclass/study" },
@@ -92,7 +93,8 @@ export function LLMS_TXT(site: string) {
 
 > 인천글로벌캠퍼스(IGC, 인천 송도) 5개 대학(겐트대·한국뉴욕주립대 스토니브룩·FIT·유타대 아시아캠퍼스·한국조지메이슨대)의 2027학년도 전형·학비·장학금·원서 마감일 정보와 입시 컨설팅. 운영: (주)거북스쿨(T스쿨). 국내 수시·정시와 IGC 지원을 한 팀이 함께 설계한다.
 
-- 컨설팅 비용: 대학 1곳당 50만원(전략 컨설팅·에세이 첨삭·원서 작성과 접수·합격 후 절차 포함, 대학 전형료 별도). 에세이 대필은 하지 않는다.
+- 컨설팅 비용: 대학 1곳당 50만원(전략 컨설팅·에세이 첨삭·장학금 신청 지도·원서 작성과 접수·합격 후 절차 포함, 대학 전형료 별도). 에세이 첨삭은 대학마다 마감까지 횟수 제한 없음. 에세이 대필은 하지 않는다.
+- 진행 방식: 상담부터 원서 접수까지 전 과정 온라인(전화·카톡·화상), 전국 어디서나.
 - IGC 대학 지원은 국내 수시 6회·정시 3회 제한에 포함되지 않는다.
 - 학비·장학·일정 수치는 각 대학 공식 자료 기준이며 페이지마다 출처와 확인일을 표기한다.
 - 상담: ${site}/promo/consult · 전화 010-2518-7139
@@ -104,6 +106,7 @@ ${uni}
 - [IGC 5개 대학 비교](${site}/promo/universities): 학비·순위·본교 이동·전형·어학 비교표
 - [2027 원서 마감일](${site}/promo/deadlines): 대학·학기·단계별 마감일
 - [국내 수시·정시 + IGC 병행](${site}/promo/parallel): 2027 국내 대입 일정과 IGC 마감을 함께 보는 병행 전략
+- [컨설팅 업체 선택 체크리스트](${site}/promo/checklist): 합격 실적·내신 3~6등급·영어 부족 전략·첨삭 횟수·장학금·비용과 온라인 여부를 확인하는 6가지와 T IGC의 답
 - [컨설팅 비용](${site}/promo/pricing): 요금·포함 항목·타사 비교
 - [어학 경로](${site}/promo/english): 수능영어·Versant·Duolingo·TOEIC·SAT·ACT·조건부입학
 - [겐트 입학시험 대비반](${site}/promo/ghent-exam)

@@ -50,6 +50,7 @@ export const HEADER_GROUPS: HeaderGroup[] = [
     tools: [
       { title: "학생: 지원 방향 찾기", description: "관심 전공과 성적에 맞는 준비 방향을 간단히 점검하세요.", app: "T IGC", url: "/promo/diagnosis" },
       { title: "학부모: 컨설팅 안내", description: "전형 설계부터 원서 제출까지 지원하는 서비스를 확인하세요.", app: "T IGC", url: "/promo/consulting" },
+      { title: "학부모: 업체 고르는 6가지", description: "합격 실적·첨삭 횟수·장학금·비용·온라인 여부, 업체에 물어볼 질문을 정리했습니다.", app: "T IGC", url: "/promo/checklist" },
       { title: "멘토·선생님: 준비 관리", description: "플래너와 생기북으로 학생의 준비 과정을 관리하는 방법을 살펴보세요.", app: "T IGC", url: "/promo/igcclass" },
     ],
   },

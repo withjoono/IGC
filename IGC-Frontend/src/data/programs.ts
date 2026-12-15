@@ -75,9 +75,31 @@ export interface Case {
   track: string;
 }
 
+// 전략 유형 예시 — 실제 학생 결과가 아니다. "합격"이라고 쓰지 말 것(실제 실적으로 오해됨).
 export const CASES: Case[] = [
-  { gpa: "내신 5.2등급", english: "TOEIC 720", result: "유타대 게임학과 합격", track: "교과 추이 + 전공 연계 강조" },
-  { gpa: "내신 4.4등급", english: "수능영어 2등급", result: "조지메이슨 데이터과학과 합격", track: "Patriot Plus 조건부입학" },
-  { gpa: "내신 4.9등급", english: "미제출", result: "겐트대 분자생명공학 합격", track: "자체 수학·화학 시험 집중" },
-  { gpa: "내신 3.1등급", english: "TOEFL 88", result: "스토니브룩 컴퓨터과학 합격", track: "에세이·추천서 보강" },
+  { gpa: "내신 5.2등급", english: "TOEIC 720", result: "유타대 게임학과 지원 전략", track: "교과 추이 + 전공 연계 강조" },
+  { gpa: "내신 4.4등급", english: "수능영어 2등급", result: "조지메이슨 데이터과학과 지원 전략", track: "Patriot Plus 조건부입학" },
+  { gpa: "내신 4.9등급", english: "미제출", result: "겐트대 분자생명공학 지원 전략", track: "자체 수학·화학 시험 집중" },
+  { gpa: "내신 3.1등급", english: "TOEFL 88", result: "스토니브룩 컴퓨터과학 지원 전략", track: "에세이·추천서 보강" },
 ];
+
+/**
+ * 실제 합격 사례 — 학생·학부모의 공개 동의를 받은 것만 넣는다(이름·학교명 금지).
+ * 비어 있으면 사이트 어디에도 "합격 실적"을 표시하지 않는다. 채우면 /promo/cases 상단과 /promo/checklist 에 자동으로 나온다.
+ */
+export interface RealCase {
+  year: number; // 입학 연도 (예: 2026)
+  uni: "ghent" | "sbu" | "utah" | "gmu" | "fit";
+  major?: string;
+  gpa: string; // 예: "일반고 내신 4.6등급"
+  english: string; // 예: "수능영어 2등급", "Duolingo 110", "조건부입학"
+  note?: string; // 한 줄 — 무엇으로 보완했는지
+}
+export const REAL_CASES: RealCase[] = [];
+
+/** 서비스 조건 — 여러 페이지가 같은 문장을 쓰도록 한 곳에 둔다 (2026-12-15 사용자 결정) */
+export const SERVICE_FACTS = {
+  price: "지원하는 대학 1곳당 50만원",
+  essayRevisions: "대학마다 마감까지 횟수 제한 없이 봐 드립니다",
+  online: "상담부터 에세이 첨삭, 원서 접수까지 전 과정을 온라인(전화·카톡·화상)으로 진행해 전국 어디서나 받을 수 있습니다",
+};

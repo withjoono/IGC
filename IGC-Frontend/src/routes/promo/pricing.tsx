@@ -4,6 +4,7 @@ import { Phone, ArrowRight, Layers, Compass, FileEdit, Send, ClipboardCheck, Che
 import { Seo } from "@/components/seo";
 import { ConsultButton, ConsultCTA, PageHeader, CONSULT_PHONE, CONSULT_TEL } from "@/components/layout";
 import { SectionHead } from "@/components/ui";
+import { SERVICE_FACTS } from "@/data/programs";
 
 export const Route = createFileRoute("/promo/pricing")({
   component: Pricing,
@@ -25,11 +26,13 @@ const SEPARATE = [
 const INCLUDED = [
   { item: "지원 대학·전형 조합 설계", note: "안전·적정·도전 배분, 수시 6장과 겹치지 않게" },
   { item: "어학 최소경로 설계", note: "수능영어·Versant·Duolingo·TOEIC·SAT·ACT·조건부입학 중 선택" },
-  { item: "자기소개서·에세이 1:1 첨삭", note: "학생 본인 글을 바탕으로 구성·논리·표현 코칭" },
+  { item: "자기소개서·에세이 1:1 첨삭 — 횟수 제한 없음", note: "대학마다 마감까지 무제한. 학생 본인 글을 바탕으로 구성·논리·표현 코칭" },
+  { item: "장학금 신청 지도", note: "원서와 함께 내는 대학별 장학 신청·장학 에세이·장학시험 일정까지" },
   { item: "추천서 일정·가이드", note: "선생님께 드릴 요청 자료와 일정 관리" },
   { item: "원서 작성·서류 업로드·제출", note: "계정 생성부터 제출 확인까지" },
   { item: "마감·추가 서류 대응", note: "어드미션 추가 요청, 인터뷰 준비(해당 시)" },
-  { item: "합격 후 절차", note: "장학금 신청, 보증금·합격 수락, 기숙사 신청, 입학 전 안내" },
+  { item: "합격 후 절차", note: "보증금·합격 수락, 기숙사 신청, 입학 전 안내" },
+  { item: "전 과정 온라인 진행", note: "전화·카톡·화상으로 전국 어디서나 — 방문하지 않아도 됩니다" },
 ];
 
 // 컨설팅이 맡는 전 과정
@@ -273,6 +276,9 @@ function Pricing() {
           {[
             { q: "에세이·자소서 첨삭은 추가 비용인가요?", a: "아니요. 대학별 에세이·자소서 첨삭은 대학당 50만원에 포함됩니다. 대학마다 다른 에세이 질문에 맞춘 첨삭도 따로 받지 않습니다." },
             { q: "50만원에 원서 접수까지 다 해 주나요?", a: "네. 대학 1곳당 50만원에 전략 컨설팅, 에세이 첨삭, 원서 작성·서류 업로드·접수, 합격 후 절차까지 포함됩니다. 대학에 내는 전형료와 어학시험 응시료 같은 실비만 별도입니다." },
+            { q: "에세이 첨삭은 몇 번까지 해 주나요?", a: `${SERVICE_FACTS.essayRevisions}. 횟수 때문에 추가 비용이 붙지 않습니다.` },
+            { q: "지방에 사는데 온라인으로 진행할 수 있나요?", a: `네. ${SERVICE_FACTS.online}.` },
+            { q: "장학금 신청도 도와주나요?", a: "네. 스토니브룩·FIT처럼 원서와 함께 장학금을 신청해야 하는 대학이 많아, 원서 단계에서 대학별 장학 조건과 장학 에세이를 함께 준비합니다. 기본 비용에 포함됩니다." },
             { q: "에세이를 대신 써 주나요?", a: "아니요. 대필은 대학이 부정행위로 보고 합격 취소 사유가 될 수 있습니다. 주제·구성·첨삭을 1:1로 돕고, 글은 학생이 직접 씁니다." },
             { q: "전형료도 포함인가요?", a: "아니요. 각 대학이 부과하는 지원 전형료($65~80 등)는 실비로 별도이며, 대학에 직접 납부합니다." },
             { q: "어학 점수가 없어도 되나요?", a: "네. 수능영어·Versant·Duolingo 등 가장 쉬운 경로를 골라 접수까지 대행합니다. 학생은 공부만 하면 됩니다." },

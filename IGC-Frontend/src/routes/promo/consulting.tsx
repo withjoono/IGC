@@ -21,8 +21,8 @@ function Consulting() {
         <StatBand items={[
           { value: "5개 대학", label: "전형 전담 분석" },
           { value: "1:1", label: "맞춤 컨설팅" },
-          { value: "정성+정량", label: "학생 전체 평가 대응" },
-          { value: "마감까지", label: "원서 동행" },
+          { value: "전 과정 온라인", label: "전국 어디서나" },
+          { value: "첨삭 무제한", label: "대학마다 마감까지" },
         ]} />
       </section>
 
@@ -74,6 +74,17 @@ function Consulting() {
             <Link to="/promo/blog/$slug" params={{ slug: "igc-scholarships" }} className="inline-flex items-center gap-1 text-sm font-semibold text-igc-blue hover:gap-2">장학금 <ArrowRight className="h-4 w-4" /></Link>
           </div>
         </div>
+      </section>
+
+      <section className="container mt-14">
+        <Link to="/promo/checklist" className="group flex flex-col gap-2 rounded-2xl border-2 border-igc-blue/20 p-6 transition hover:border-igc-blue md:flex-row md:items-center md:justify-between md:p-8">
+          <div>
+            <p className="text-sm font-semibold text-igc-blue">학부모 체크리스트</p>
+            <h2 className="mt-1 text-lg font-bold text-igc-navy md:text-xl">컨설팅 업체 고를 때 꼭 확인할 6가지 — 합격 실적·첨삭 횟수·장학금·비용·온라인</h2>
+            <p className="mt-1 text-sm text-muted-foreground">업체에 물어볼 질문과 T IGC의 답을 나란히 정리했습니다.</p>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-igc-blue group-hover:gap-2">체크리스트 보기 <ArrowRight className="h-4 w-4" /></span>
+        </Link>
       </section>
 
       <ConsultCTA context="무료 진단부터 시작하세요" />
