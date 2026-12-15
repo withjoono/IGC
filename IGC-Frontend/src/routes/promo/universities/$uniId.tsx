@@ -216,6 +216,12 @@ function UniDetail() {
                 <p className="mt-1 font-bold text-igc-navy">수학·화학 14점, 온라인 강의와 모의고사로 먼저 확보하세요 →</p>
               </Link>
             )}
+            {u.id === "fit" && (
+              <Link to="/promo/fit-consulting" className="mt-6 block rounded-2xl border-2 border-igc-blue/30 bg-igc-blue/5 p-5 transition hover:border-igc-blue">
+                <p className="text-xs font-semibold text-igc-blue">송도 FIT 입시 컨설팅</p>
+                <p className="mt-1 font-bold text-igc-navy">패션디자인 포트폴리오 일정과 패션경영 원서, 전공 선택부터 함께 준비하세요 →</p>
+              </Link>
+            )}
           </Section>
 
           {g?.grades.length ? (

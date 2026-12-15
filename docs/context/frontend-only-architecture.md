@@ -77,6 +77,7 @@ proxy: { "/api-nest": { target: "http://localhost:4000", changeOrigin: true,
 /promo/universities             index, /$uniId   (ghent, sbu, utah, gmu, fit)
 /promo/deadlines  /promo/parallel  /promo/pricing  /promo/diagnosis
 /promo/english    /promo/apps      /promo/consulting  /promo/cases
+/promo/ghent-exam  /promo/fit-consulting   대학별 특화 안내(겐트 시험 대비반 · 송도 FIT 입시 컨설팅)
 /promo/consult                  상담 신청 — 허브 위젯의 전화 받기 칸을 연다
 /promo/blog                     index, /$slug
 /promo/igcclass                 index, /study, /grade

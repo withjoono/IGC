@@ -35,6 +35,7 @@ export const PRERENDER_ROUTES: PrerenderRoute[] = [
   { path: "/promo/diagnosis" },
   { path: "/promo/english", lastmod: "2026-12-15" },
   { path: "/promo/ghent-exam" },
+  { path: "/promo/fit-consulting", lastmod: "2026-12-15" },
   { path: "/promo/apps" },
   { path: "/promo/blog" },
   ...BLOG_POSTS.map((p) => ({ path: `/promo/blog/${p.slug}`, lastmod: p.updated ?? p.date })),
@@ -106,6 +107,7 @@ ${uni}
 - [컨설팅 비용](${site}/promo/pricing): 요금·포함 항목·타사 비교
 - [어학 경로](${site}/promo/english): 수능영어·Versant·Duolingo·TOEIC·SAT·ACT·조건부입학
 - [겐트 입학시험 대비반](${site}/promo/ghent-exam)
+- [송도 FIT 입시 컨설팅](${site}/promo/fit-consulting): 패션디자인 포트폴리오·패션경영 원서, 2027 가을학기 마감
 
 ## 가이드 글
 ${posts}

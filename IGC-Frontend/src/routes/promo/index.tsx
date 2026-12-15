@@ -1,6 +1,6 @@
 import { daysUntil, useNow } from "@/lib/now";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, CalendarClock, GraduationCap, Globe2, Sparkles, CalendarCheck, LineChart, ShieldCheck, PackageCheck, Phone, FlaskConical } from "lucide-react";
+import { ArrowRight, CalendarClock, GraduationCap, Globe2, Sparkles, CalendarCheck, LineChart, ShieldCheck, PackageCheck, Phone, FlaskConical, Palette } from "lucide-react";
 import { Seo } from "@/components/seo";
 import { ConsultButton, ConsultCTA } from "@/components/layout";
 import { StatBand } from "@/components/ui";
@@ -111,6 +111,21 @@ function Landing() {
             </div>
           </div>
           <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-igc-mint group-hover:gap-2">겐트 시험 대비반 <ArrowRight className="h-4 w-4" /></span>
+        </Link>
+      </section>
+
+      {/* 송도 FIT 입시 컨설팅 */}
+      <section className="container mt-4">
+        <Link to="/promo/fit-consulting" className="group flex flex-col gap-4 rounded-2xl border-2 border-igc-blue/30 bg-gradient-to-r from-igc-blue/10 to-white p-6 transition hover:border-igc-blue md:flex-row md:items-center md:justify-between md:p-8">
+          <div className="flex items-start gap-4">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-igc-blue/10 text-igc-blue"><Palette className="h-5 w-5" /></div>
+            <div>
+              <p className="text-xs font-semibold text-igc-blue">패션 전공 지원자라면</p>
+              <h2 className="mt-1 text-lg font-bold text-igc-navy md:text-xl">뉴욕 FIT 학위를 송도에서 — 패션디자인 포트폴리오와 패션경영 원서를 함께 준비하세요</h2>
+              <p className="mt-1 text-sm text-muted-foreground">가을학기만 모집 · 조건부입학 없음 · 패션디자인은 3월 18일까지 지원. 전공 선택부터 영어·자기소개서·원서까지 챙깁니다.</p>
+            </div>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-igc-blue group-hover:gap-2">FIT 입시 컨설팅 <ArrowRight className="h-4 w-4" /></span>
         </Link>
       </section>
 
