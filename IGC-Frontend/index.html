@@ -83,5 +83,8 @@ footer{margin-top:3em;padding-top:1.2em;border-top:1px solid #e6e6e6;font-size:.
 </div>
 <!-- /T Skool brand body --></div>
     <script type="module" src="/src/main.tsx"></script>
+    <!-- T스쿨 공용 "거북이 안내 데스크" — 창·대화·번호 받기는 허브(Hub-Frontend/public/consult-widget.js)가 관리. 여기서는 불러오기만 한다.
+         data-bottom=144: 오른쪽 아래 카톡·전화 버튼 두 개(높이 약 124px, layout.tsx FloatingCall) 위로 거북이를 올린다. -->
+    <script src="https://www.tskool.kr/consult-widget.js" data-app="tigc" data-bottom="144" defer></script>
   </body>
 </html>

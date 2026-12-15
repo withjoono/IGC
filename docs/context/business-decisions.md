@@ -14,14 +14,15 @@ type: project
 - 타깃: 학부모 · 고등학생 본인 · 내신 중하위권(4~6등급).
 - 모든 기능(진단기·에세이 코치·블로그)은 결국 **상담 전환**이 목적이다 → 상담 폼이 실제로 저장되는지가 선결 과제([frontend-only-architecture.md](frontend-only-architecture.md) 참고).
 
-## 대상 대학 범위 — ⚠️ 미결
+## 대상 대학 범위 — 5개교 (2026-12-15 확정)
 
 | 기준 | 대학 |
 |---|---|
 | 사이트(코드, 2026-07-21 커밋 `9102a8c` 이후) | **5개교** — 겐트(ghent) · 스토니브룩(sbu) · 유타(utah) · 조지메이슨(gmu) · **FIT(fit)** |
-| 내부 기획·엑셀 `IGC2027.xlsx` | **4개교** — FIT 미포함 |
+| 내부 기획·엑셀 `IGC2027.xlsx` | **5개교** — 2026-12-15 FIT 행 추가 |
 
-- 진단기 v2 등 새 기능의 대상 범위(4 vs 5)는 **사용자 결정 대기**. 임의로 FIT 를 빼거나 넣지 말 것.
+- 2026-12-15 사용자 결정: **FIT 를 다른 4개교와 똑같이 다룬다** — 메인·비교표·마감일·어학·병행 페이지, 엑셀, 새 기능(진단기 v2 등) 모두 5개교 기준.
+- FIT 만의 차이: 가을학기(9월)만 모집, 조건부입학 없음, SAT/ACT 영어 대체 불인정, 패션디자인은 포트폴리오 때문에 2차 우선지원(3월)까지 지원.
 - 대학별 핵심 특징(문구 작성 시 참고):
   - 겐트 — 벨기에 공립, **자체 수학·화학 입학시험이 당락**, 내신 무관
   - 스토니브룩(SBU) — 미국 공립, 봄학기 주력
@@ -44,16 +45,16 @@ type: project
 
 | 상품 | 가격 |
 |---|---|
-| 컨설팅(원서 사이클 1회) | **첫 대학 98만원 / 추가 대학당 48만원** |
+| 컨설팅(원서 사이클 1회) | **대학 1곳당 50만원** — 컨설팅부터 원서접수(합격 후 절차 포함)까지 전 과정. 2026-12-15 변경(이전: 첫 대학 98만 / 추가 48만) |
 | IGC 멘토링 | **4주 기준 58만원** (컨설팅과 별도) |
 
 - 경쟁사는 가격 비공개 → **가격을 숨기거나 "문의" 로 바꾸지 말 것**(사용자 결정 없이).
 - 전용 라우트 `/promo/pricing`.
 - ⚠️ 가격이 **여러 파일에 하드코딩**돼 있다. 바꿀 때는 전부 찾아 고친다:
   ```bash
-  grep -rn -E "98|48|58만" IGC-Frontend/src --include=*.tsx --include=*.ts
+  grep -rn -E "50만|PER_UNI|58만" IGC-Frontend/src --include=*.tsx --include=*.ts
   ```
-  현재 위치: `routes/promo/pricing.tsx`(상수 `BASE = 98` + 본문·메타), `routes/promo/consulting.tsx`, `routes/promo/igcclass/index.tsx`, `routes/promo/index.tsx`.
+  현재 위치: `routes/promo/pricing.tsx`(상수 `PER_UNI = 50` + 본문·메타), `routes/promo/consulting.tsx`, `routes/promo/igcclass/index.tsx`, `routes/promo/index.tsx`, `entry-server.tsx`(llms.txt 요약).
 
 ## 상담 전화
 

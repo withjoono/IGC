@@ -2,16 +2,15 @@ import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Phone, ArrowRight, Layers, Compass, FileEdit, Send, ClipboardCheck, Check, GraduationCap, ShieldAlert } from "lucide-react";
 import { Seo } from "@/components/seo";
-import { ConsultCTA, PageHeader, CONSULT_PHONE, CONSULT_TEL } from "@/components/layout";
+import { ConsultButton, ConsultCTA, PageHeader, CONSULT_PHONE, CONSULT_TEL } from "@/components/layout";
 import { SectionHead } from "@/components/ui";
 
 export const Route = createFileRoute("/promo/pricing")({
   component: Pricing,
 });
 
-const BASE = 98; // 첫 대학 (만원)
-const ADD = 48; // 추가 대학당 (만원)
-const total = (n: number) => BASE + ADD * (n - 1);
+const PER_UNI = 50; // 대학 1곳당 (만원) — 컨설팅부터 원서접수까지 전 과정 포함
+const total = (n: number) => PER_UNI * n;
 const PER_SCHOOL = 77; // 비교 기준: 학교당 정액 수속 대행형(에세이·번역·공증 별도) 공개가 — 2026-11-11 확인
 
 // 국내 수시·정시 컨설팅을 다른 곳에 따로 맡길 때의 시장 가격대 (언론 보도 기준)
@@ -36,7 +35,7 @@ const INCLUDED = [
 // 컨설팅이 맡는 전 과정
 const SCOPE = [
   { icon: Compass, title: "전략 설계", desc: "학생 강점·성적·어학을 진단해 5개 대학 중 최적 조합과 전형을 설계합니다. 안전·적정·도전을 배분하고, 수시 6장과 겹치지 않는 IGC 보험 포지션을 잡습니다." },
-  { icon: FileEdit, title: "서류·에세이 코칭", desc: "활동 정리와 에세이 구성을 함께 잡고, 학생이 쓴 글을 대학별 요구에 맞게 1:1로 첨삭합니다. (뼈대는 한 번, 학교별 변형은 추가 대학마다 — 그래서 추가는 반값)" },
+  { icon: FileEdit, title: "서류·에세이 코칭", desc: "활동 정리와 에세이 구성을 함께 잡고, 학생이 쓴 글을 대학별 요구에 맞게 1:1로 첨삭합니다." },
   { icon: Send, title: "원서 작성·제출 대행", desc: "온라인 지원서 계정 생성부터 항목 입력·서류 업로드·제출까지 맡습니다. 우선지원 타이밍을 역산해 가장 유리한 시점에 접수합니다." },
   { icon: ClipboardCheck, title: "제출 후 · 합격 후 관리", desc: "어드미션 추가 요청 대응과 인터뷰 준비, 합격 후 장학금 신청·합격 수락·기숙사 신청·입학 전 안내까지 함께합니다." },
 ];
@@ -46,35 +45,35 @@ function Pricing() {
   return (
     <>
       <Seo
-        title="컨설팅 비용 안내 — 첫 대학 98만 / 추가 48만, 에세이 첨삭 포함"
-        description="IGC 입시 컨설팅 요금. 첫 대학 98만원, 추가 대학당 48만원 — 에세이 첨삭·원서 제출·합격 후 절차 포함. 학교당 수속형 업체와 총액 비교, 국내 수시·정시까지 한 팀 상담."
+        title="컨설팅 비용 안내 — 대학당 50만원, 컨설팅부터 원서접수까지"
+        description="IGC 입시 컨설팅 요금. 대학 1곳당 50만원 — 전략 컨설팅·에세이 첨삭·원서 작성과 접수·합격 후 절차까지 포함. 학교당 수속형 업체와 총액 비교, 국내 수시·정시까지 한 팀 상담."
         path="/promo/pricing"
       />
       <PageHeader
         badge="요금 안내 · 포함 항목 공개"
-        title="에세이 첨삭까지 포함한 총액입니다"
-        desc="첫 대학 98만원, 추가 대학당 48만원. 전략 설계부터 에세이 첨삭, 원서 제출, 합격 후 절차까지 기본가에 들어 있습니다."
+        title="대학당 50만원, 컨설팅부터 원서접수까지"
+        desc="지원하는 대학 1곳당 50만원. 전략 설계부터 에세이 첨삭, 원서 작성·접수, 합격 후 절차까지 모두 이 금액에 들어 있습니다."
       />
 
       {/* 핵심 가격 */}
       <section className="container">
         <div className="grid gap-4 md:grid-cols-2">
           <div className="rounded-2xl border-2 border-igc-blue p-8 text-center">
-            <p className="text-sm font-semibold text-igc-blue">첫 대학</p>
-            <p className="mt-2 text-4xl font-extrabold text-igc-navy">98<span className="text-2xl">만원</span></p>
-            <p className="mt-2 text-sm text-muted-foreground">진단·전략 설계 + 에세이 첨삭 + 원서 제출 + 합격 후 절차</p>
+            <p className="text-sm font-semibold text-igc-blue">대학 1곳당</p>
+            <p className="mt-2 text-4xl font-extrabold text-igc-navy">{PER_UNI}<span className="text-2xl">만원</span></p>
+            <p className="mt-2 text-sm text-muted-foreground">첫 대학도, 추가 대학도 같은 금액</p>
           </div>
           <div className="rounded-2xl border p-8 text-center">
-            <p className="text-sm font-semibold text-igc-mint">추가 대학 (1개당)</p>
-            <p className="mt-2 text-4xl font-extrabold text-igc-navy">+48<span className="text-2xl">만원</span></p>
-            <p className="mt-2 text-sm text-muted-foreground">이미 만든 서류를 대학별로 변형·제출 — 그래서 반값</p>
+            <p className="text-sm font-semibold text-igc-mint">이 금액에 포함</p>
+            <p className="mt-2 text-2xl font-extrabold text-igc-navy">컨설팅부터 원서접수까지 전부</p>
+            <p className="mt-2 text-sm text-muted-foreground">진단·전략 설계 + 에세이 첨삭 + 원서 작성·접수 + 합격 후 절차</p>
           </div>
         </div>
       </section>
 
       {/* 총액 시뮬레이터 */}
       <section className="container mt-12">
-        <SectionHead eyebrow="총액 계산" title="지원할 대학 수를 골라 보세요" desc="IGC 지원자는 보통 2~3곳에 냅니다. 대학을 늘릴수록 학교당 비용이 내려갑니다." />
+        <SectionHead eyebrow="총액 계산" title="지원할 대학 수를 골라 보세요" desc="IGC 지원자는 보통 2~3곳에 냅니다. 대학 1곳당 50만원이라, 지원할 대학 수만 곱하면 됩니다." />
         <div className="mt-6 rounded-2xl border p-6 md:p-8">
           <div className="flex flex-wrap gap-2" role="group" aria-label="지원 대학 수">
             {[1, 2, 3, 4, 5].map((k) => (
@@ -93,12 +92,12 @@ function Pricing() {
             <div className="rounded-xl bg-igc-blue/5 p-5">
               <p className="text-xs text-muted-foreground">총 컨설팅비</p>
               <p className="mt-1 text-3xl font-extrabold text-igc-blue">{total(n)}만원</p>
-              <p className="mt-1 text-xs text-muted-foreground">98{n > 1 ? ` + 48 × ${n - 1}` : ""}만원</p>
+              <p className="mt-1 text-xs text-muted-foreground">{PER_UNI}만원 × {n}개 대학</p>
             </div>
             <div className="rounded-xl bg-slate-50 p-5">
-              <p className="text-xs text-muted-foreground">학교당 평균</p>
-              <p className="mt-1 text-3xl font-extrabold text-igc-navy">{Math.round(total(n) / n)}만원</p>
-              <p className="mt-1 text-xs text-muted-foreground">에세이 첨삭 포함 기준</p>
+              <p className="text-xs text-muted-foreground">대학당 비용</p>
+              <p className="mt-1 text-3xl font-extrabold text-igc-navy">{PER_UNI}만원</p>
+              <p className="mt-1 text-xs text-muted-foreground">컨설팅~원서접수 전 과정 포함</p>
             </div>
             <div className="rounded-xl bg-slate-50 p-5">
               <p className="text-xs text-muted-foreground">별도 비용</p>
@@ -139,7 +138,7 @@ function Pricing() {
         <SectionHead
           eyebrow="다른 곳과 비교"
           title="학교당 수속비만 보면 싸 보여도, 총액은 다릅니다"
-          desc="IGC 수속을 학교당 정액으로 받는 곳은 보통 에세이·번역·공증이 별도입니다. 1개교는 저희가 비싸지만, 2개교부터는 에세이를 넣지 않아도 저희가 낮습니다."
+          desc="IGC 수속을 학교당 정액으로 받는 곳은 보통 에세이·번역·공증이 별도입니다. 저희는 에세이 첨삭과 원서 접수까지 넣고도 1개교부터 총액이 낮습니다."
         />
         <div className="mt-6 overflow-x-auto rounded-2xl border">
           <table className="w-full min-w-[520px] text-sm">
@@ -217,14 +216,14 @@ function Pricing() {
         </div>
       </section>
 
-      {/* 왜 추가는 반값 */}
+      {/* 대학당 정액 */}
       <section className="container mt-14">
         <div className="rounded-3xl border-2 border-igc-blue/20 bg-gradient-to-br from-igc-blue/5 to-white p-8 md:p-12">
-          <div className="flex items-center gap-2 text-igc-blue"><Layers className="h-5 w-5" /><span className="text-sm font-semibold">왜 추가 대학은 반값인가</span></div>
-          <h2 className="mt-3 text-2xl font-bold text-igc-navy md:text-3xl">한 번 준비, 여러 번 지원</h2>
+          <div className="flex items-center gap-2 text-igc-blue"><Layers className="h-5 w-5" /><span className="text-sm font-semibold">대학당 정액</span></div>
+          <h2 className="mt-3 text-2xl font-bold text-igc-navy md:text-3xl">첫 대학도, 추가 대학도 똑같이 50만원</h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">
-            생기부·활동·어학·에세이 뼈대는 <b className="text-igc-navy">첫 대학에서 한 번</b> 완성합니다. 추가 대학은 그 자산을 각 대학 요구에 맞춰
-            <b className="text-igc-navy"> 변형·재활용</b>하므로 공수가 절반입니다. 같은 준비로 지원 폭을 넓혀 합격 확률을 높이세요.
+            첫 대학만 비싸거나 옵션이 따로 붙는 구조가 아닙니다. 지원하는 대학마다 <b className="text-igc-navy">컨설팅·에세이 첨삭·원서 작성과 접수·합격 후 절차</b>까지
+            <b className="text-igc-navy"> 50만원</b>에 진행합니다. 생기부·활동·어학·에세이 뼈대는 한 번 탄탄하게 만들고 대학별로 맞춰 내므로, 같은 준비로 지원 폭을 넓혀 합격 확률을 높이세요.
           </p>
         </div>
       </section>
@@ -262,7 +261,7 @@ function Pricing() {
           </a>
           <div className="mt-2 flex flex-wrap justify-center gap-3">
             <a href={CONSULT_TEL} className="rounded-lg bg-white px-6 py-3 font-semibold text-igc-navy hover:bg-white/90">전화 상담하기</a>
-            <Link to="/promo/consult" className="rounded-lg border border-white/60 px-6 py-3 font-semibold text-white hover:bg-white/10">무료 진단 신청</Link>
+            <ConsultButton summary="[T IGC] 컨설팅 비용 페이지에서 무료 진단 신청" className="rounded-lg border border-white/60 px-6 py-3 font-semibold text-white hover:bg-white/10">무료 진단 신청</ConsultButton>
           </div>
         </div>
       </section>
@@ -272,7 +271,8 @@ function Pricing() {
         <SectionHead eyebrow="자주 묻는 질문" title="비용 FAQ" />
         <div className="mt-6 space-y-3">
           {[
-            { q: "에세이·자소서 첨삭은 추가 비용인가요?", a: "아니요. 대학별 에세이·자소서 첨삭은 기본가에 포함됩니다. 추가 대학의 변형 첨삭도 추가 대학 비용(48만원)에 들어 있습니다." },
+            { q: "에세이·자소서 첨삭은 추가 비용인가요?", a: "아니요. 대학별 에세이·자소서 첨삭은 대학당 50만원에 포함됩니다. 대학마다 다른 에세이 질문에 맞춘 첨삭도 따로 받지 않습니다." },
+            { q: "50만원에 원서 접수까지 다 해 주나요?", a: "네. 대학 1곳당 50만원에 전략 컨설팅, 에세이 첨삭, 원서 작성·서류 업로드·접수, 합격 후 절차까지 포함됩니다. 대학에 내는 전형료와 어학시험 응시료 같은 실비만 별도입니다." },
             { q: "에세이를 대신 써 주나요?", a: "아니요. 대필은 대학이 부정행위로 보고 합격 취소 사유가 될 수 있습니다. 주제·구성·첨삭을 1:1로 돕고, 글은 학생이 직접 씁니다." },
             { q: "전형료도 포함인가요?", a: "아니요. 각 대학이 부과하는 지원 전형료($65~80 등)는 실비로 별도이며, 대학에 직접 납부합니다." },
             { q: "어학 점수가 없어도 되나요?", a: "네. 수능영어·Versant·Duolingo 등 가장 쉬운 경로를 골라 접수까지 대행합니다. 학생은 공부만 하면 됩니다." },

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Seo } from "@/components/seo";
-import { PageHeader } from "@/components/layout";
+import { ConsultButton, PageHeader } from "@/components/layout";
 import { UNIVERSITIES } from "@/data/igc";
 
 export const Route = createFileRoute("/promo/diagnosis")({
@@ -79,7 +79,12 @@ function Diagnosis() {
               <div className="mt-6 rounded-xl bg-slate-50 p-4 text-sm">
                 <p className="font-medium text-igc-navy">정확한 진단이 궁금하다면?</p>
                 <p className="mt-1 text-muted-foreground">실제 성적표·생활기록부를 바탕으로 한 정밀 진단은 무료 상담에서.</p>
-                <Link to="/promo/consult" className="mt-3 inline-block rounded-lg bg-igc-blue px-5 py-2 font-semibold text-white">무료 1:1 상담 신청</Link>
+                <ConsultButton
+                  summary={`[T IGC 1분 진단] 내신 ${gpa}등급 · ${track} · 어학 성적 ${eng} → ${results.map(({ u, level }) => `${u.shortName} ${level}`).join(", ")}`}
+                  className="mt-3 inline-block rounded-lg bg-igc-blue px-5 py-2 font-semibold text-white"
+                >
+                  무료 1:1 상담 신청
+                </ConsultButton>
               </div>
             </>
           )}

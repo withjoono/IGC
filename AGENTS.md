@@ -104,14 +104,16 @@ DB를 수정하는 모든 스크립트는 **인자 없이 실행하면 DRY-RUN**
 
 - **자체 로그인·회원가입·JWT 발급을 만들지 말 것.** 인증이 필요하면 Hub 에 위임한다(과기원·사관·메디와 동일 패턴).
 - 실측: 현재 `IGC-Frontend/src` 에는 **로그인·토큰·세션 코드가 전혀 없다.** 순수 정적 프로모 사이트다.
-- 백엔드 호출 지점은 딱 하나 — 상담 신청 폼 `src/routes/promo/consult.tsx` 의 `fetch("/api-nest/igc/consult", { method: "POST" })`.
+- 이 앱 코드에는 백엔드 호출이 없다. 상담 번호 접수는 허브 공용 위젯(아래 3번)이 허브 백엔드로 직접 보낸다.
 - `/api-nest` 는 **dev 전용 프록시**다(`vite.config.ts` → `http://localhost:4000` 로 rewrite). **프로덕션에는 이 rewrite 가 없다.**
 
-### 3. 상담 신청 폼 — 접수 API 가 아직 없다 (2026-11-11)
+### 3. 상담 신청 — T스쿨 공용 "거북이 안내 데스크" (2026-12-02)
 
-- Hub-Backend 에 IGC 상담 접수 엔드포인트(`/igc/consult` 등)가 **없다**(2026-11-11 코드 검색으로 확인). 예전 폼은 실패를 삼키고 "접수 완료"를 보여 신청이 유실됐을 수 있다.
-- 지금 `consult.tsx` 는: 빌드 환경변수 `VITE_CONSULT_ENDPOINT` 가 있으면 그 절대 URL 로 POST 하고 **2xx 일 때만** 접수 완료. 없거나 실패하면 작성 내용을 상담 번호(`CONSULT_PHONE`)로 **문자 보내기**·전화·복사 화면으로 넘긴다. 실패를 삼키지 말 것.
-- 접수 API 를 Hub 에 만들면 `VITE_CONSULT_ENDPOINT` 만 설정하면 된다(CORS 에 https://tigc.kr 허용 필요).
+- 상담·번호 받기·AI 안내 창은 **허브가 관리하는 공용 위젯**이다(`Hub/Hub-Frontend/public/consult-widget.js`, 설명은 `Hub/docs/context/consult-desk.md`). 이 저장소는 `index.html` 의 `</body>` 앞 한 줄로 불러오기만 한다: `data-app="tigc"`, `data-bottom="144"`(오른쪽 아래 카톡·전화 버튼 위로 거북이를 올림 — `FloatingCall` 높이를 바꾸면 같이 고칠 것).
+- **이 앱에 번호 받는 폼·상담 폼·AI 채팅 창을 새로 만들지 말 것.** 번호는 허브 `hub_consult_request` 한 곳에 모인다(원장님 휴대폰 문자 동시 발송).
+- "상담 신청" 버튼은 `layout.tsx` 의 `ConsultButton` 을 쓴다. 맥락(진단 결과 등)을 넘길 땐 `summary` 를 준다. TanStack `<Link>` 로 만들지 말 것 — Link 가 위젯보다 먼저 클릭을 받아 페이지를 넘긴다. 위젯이 없으면 `/promo/consult` 로 가는 평범한 링크로 동작한다.
+- `/promo/consult` 는 헤더·검색 유입 도착점이라 주소를 유지한다. 학년·내신·관심 대학을 고르면 그 요약을 실어 위젯의 "전문가에게 전화 받기" 칸을 연다. 위젯을 못 불러오면 전화·카톡 안내를 보여 준다.
+- 예전 자체 폼(`VITE_CONSULT_ENDPOINT` + 문자 우회 접수)은 2026-12-02 에 걷어 냈다.
 
 ### 4. 배포 — target 생략 금지
 

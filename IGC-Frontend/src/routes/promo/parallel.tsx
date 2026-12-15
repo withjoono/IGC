@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ShieldCheck, ArrowUpRight, ArrowRight, TriangleAlert, Layers, GraduationCap, Globe2, Bell } from "lucide-react";
 import { Seo } from "@/components/seo";
-import { ConsultCTA, PageHeader } from "@/components/layout";
+import { ConsultButton, ConsultCTA, PageHeader } from "@/components/layout";
 import { SectionHead, Badge } from "@/components/ui";
 
 export const Route = createFileRoute("/promo/parallel")({
@@ -12,14 +12,15 @@ export const Route = createFileRoute("/promo/parallel")({
 const TSUSI_URL = "https://tsusi.kr/promo";
 const TJUNGSI_URL = "https://tjungsi.kr/promo";
 
-// 2027학년도 국내 대입 일정과 IGC 봄학기 마감 — 한 팀이 함께 잡는 이유
+// 2027학년도 국내 대입 일정과 IGC 마감(봄학기 + FIT 가을학기) — 한 팀이 함께 잡는 이유
 // 국내 일정 출처: 대교협 2027학년도 대입 일정(한국경제 생글생글 2026-02-27 보도), IGC 일정: src/data/igc.ts DEADLINES
 const TIMELINE = [
   { when: "9월 7~11일", domestic: "국내 수시 원서접수 (최대 6장)", igc: "IGC 가을학기 결과 확인 · 봄학기 서류 준비 시작" },
   { when: "11월 19일", domestic: "2027 수능", igc: "유타대 봄학기 우선지원 마감(11/15) 직후" },
-  { when: "12월 11일", domestic: "수능 성적 통지 · 수시 합격 발표 시기", igc: "스토니브룩 2차 우선지원 마감(12/16)" },
-  { when: "2027년 1월 4~7일", domestic: "국내 정시 원서접수 (가·나·다군 3장)", igc: "유타 최종(1/15) · 스토니브룩 최종(1/18)" },
+  { when: "12월 11일", domestic: "수능 성적 통지 · 수시 합격 발표 시기", igc: "스토니브룩 봄 2차 우선지원 · FIT 가을 1차 우선지원 마감(12/16)" },
+  { when: "2027년 1월 4~7일", domestic: "국내 정시 원서접수 (가·나·다군 3장)", igc: "유타 최종(1/15) · 스토니브룩 최종(1/20)" },
   { when: "1월 말~2월 초", domestic: "정시 합격 발표(~2/5) · 등록(2/10~12)", igc: "겐트 3월학기 최종(1/31) · 조지메이슨 봄 최종(2/1)" },
+  { when: "2027년 3월 18일", domestic: "정시·추가모집이 끝난 뒤 진로를 다시 정하는 시기", igc: "FIT 가을학기 2차 우선지원 마감 — 패션디자인은 이날까지 (패션경영 최종 6/24)" },
 ];
 
 // 수시에 쓰는 준비 자산이 IGC에도 그대로 쓰인다 — "한 번 준비, 두 번 지원"
@@ -237,9 +238,9 @@ function DomesticTrack() {
             <a href={TJUNGSI_URL} target="_blank" rel="noopener" className="inline-flex items-center gap-1 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-igc-navy hover:bg-white/90">
               T정시 (tjungsi.kr) <ArrowUpRight className="h-4 w-4" />
             </a>
-            <Link to="/promo/consult" className="inline-flex items-center gap-1 rounded-lg border border-white/50 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10">
+            <ConsultButton summary="[T IGC] 수시·정시·IGC 병행 상담 희망" className="inline-flex items-center gap-1 rounded-lg border border-white/50 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10">
               수시·정시·IGC 병행 상담 <ArrowRight className="h-4 w-4" />
-            </Link>
+            </ConsultButton>
           </div>
         </div>
       </section>
@@ -257,9 +258,9 @@ function AbroadTrack() {
           처음부터 해외를 겨냥하는 학생을 위한 트랙입니다. IGC를 발판·대안으로 삼아
           <b> 일본·미국 대학 진학</b>까지 잇는 로드맵을 준비하고 있습니다. 전용 플랫폼 오픈 시 가장 먼저 안내드릴게요.
         </p>
-        <Link to="/promo/consult" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-igc-blue px-6 py-3 font-semibold text-white hover:bg-igc-navy">
+        <ConsultButton summary="[T IGC] 유학파 트랙(일본·미국 대학 진학) 오픈 알림 신청" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-igc-blue px-6 py-3 font-semibold text-white hover:bg-igc-navy">
           <Bell className="h-4 w-4" /> 오픈 알림 신청
-        </Link>
+        </ConsultButton>
         <p className="mt-4 text-xs text-muted-foreground">현재는 국내 수시와 병행하는 <b>국내파 트랙</b>을 우선 제공합니다.</p>
       </div>
     </section>

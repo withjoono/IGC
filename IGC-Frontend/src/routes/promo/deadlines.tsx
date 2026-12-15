@@ -20,7 +20,7 @@ function Deadlines() {
 
   return (
     <>
-      <Seo title="2027 IGC 원서 마감일 총정리" description="겐트·스토니브룩·유타·조지메이슨 2027학년도 전 학기·전형 단계별 원서 마감일. 임박순 정렬." path="/promo/deadlines" />
+      <Seo title="2027 IGC 원서 마감일 총정리" description="겐트·스토니브룩·유타·조지메이슨·FIT 2027학년도 전 학기·전형 단계별 원서 마감일. 임박순 정렬." path="/promo/deadlines" />
       <PageHeader title="2027 원서 마감일" desc="5개 대학 전 일정을 임박순으로. 우선지원은 빠를수록 장학·기숙사에서 유리하고, 정원 충원 시 조기 마감됩니다." />
 
       <div className="container flex flex-wrap gap-2">
@@ -51,7 +51,8 @@ function Deadlines() {
           </tbody>
         </table>
       </div>
-      <p className="container mt-3 text-xs text-muted-foreground">※ (예상) 표시는 대학이 2027 일정을 아직 발표하지 않아 직전 사이클 기준으로 잡은 날짜입니다. 확정 시 갱신됩니다.</p>
+      <p className="container mt-3 text-xs text-muted-foreground">※ 각 대학 공식 모집 일정 기준이며 바뀔 수 있습니다. 원서를 내기 전에 대학 공지를 다시 확인하세요.</p>
+      {DEADLINES.some((d) => d.estimated) && <p className="container mt-1 text-xs text-muted-foreground">※ (예상) 표시는 대학이 2027 일정을 아직 발표하지 않아 직전 사이클 기준으로 잡은 날짜입니다. 확정 시 갱신됩니다.</p>}
 
       <ConsultCTA context="내 학기 마감일, 놓치지 않게 챙겨드립니다" />
     </>

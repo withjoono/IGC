@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CalendarCheck, BookMarked, ArrowRight, ExternalLink, UserCheck, Check } from "lucide-react";
 import { Seo } from "@/components/seo";
-import { ConsultCTA, PageHeader } from "@/components/layout";
+import { ConsultButton, ConsultCTA, PageHeader } from "@/components/layout";
 import { SectionHead } from "@/components/ui";
 
 export const Route = createFileRoute("/promo/igcclass/")({
@@ -75,9 +75,9 @@ function IgcMentoring() {
           <p className="mt-4 text-sm font-semibold text-igc-blue">IGC 멘토링 요금</p>
           <p className="mt-2 text-4xl font-extrabold text-igc-navy">58<span className="text-2xl">만원</span></p>
           <p className="mt-1 text-sm text-muted-foreground">4주 기준 · 멘토 관리 + 스터디플래너 + 생기북 앱 포함</p>
-          <Link to="/promo/consult" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-igc-blue px-6 py-3 font-semibold text-white hover:bg-igc-navy">
+          <ConsultButton summary="[T IGC] IGC 멘토링 상담 희망" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-igc-blue px-6 py-3 font-semibold text-white hover:bg-igc-navy">
             상담으로 시작하기 <ArrowRight className="h-4 w-4" />
-          </Link>
+          </ConsultButton>
           <p className="mt-3 text-xs text-muted-foreground">※ 금액은 4주 단위 기준이며, 기간·구성은 상담 시 안내됩니다.</p>
         </div>
       </section>

@@ -1,12 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { Phone, MessageCircle } from "lucide-react";
 import { useNow } from "@/lib/now";
+import { openConsultExpert } from "@/lib/consult";
 export { Header } from "./header";
 
 export const CONSULT_PHONE = "010-2518-7139";
 export const CONSULT_TEL = "tel:01025187139";
 // 카카오톡 채널 채팅 주소(예: "https://pf.kakao.com/_xxxxx/chat"). 비워 두면 카톡 버튼이 숨겨진다.
-export const KAKAO_CHANNEL_URL = "";
+export const KAKAO_CHANNEL_URL = "https://pf.kakao.com/_xoqJKX/chat";
 
 // 푸터의 T스쿨 형제 사이트 링크 — 검색엔진·AI가 같은 운영사의 수시·정시·IGC 서비스로 묶어 이해하도록 상호 링크한다
 const FAMILY_SITES = [
@@ -73,6 +74,34 @@ export function Footer() {
   );
 }
 
+/**
+ * "상담 신청" 버튼 — T스쿨 거북이 창의 "전문가에게 전화 받기" 칸을 연다(번호는 허브 한 곳에 모인다).
+ * - summary 없음: data-tskool-consult="expert" 만 붙인다. 허브 위젯이 문서 클릭을 받아 연다.
+ * - summary 있음: 클릭 때 openExpert({ summary }) 로 진단 결과 같은 맥락을 같이 넘긴다.
+ * - 위젯이 막혔거나 아직 안 불러와졌으면 평범한 링크로 /promo/consult(전화·카톡 안내)로 간다.
+ * TanStack <Link> 를 쓰지 않는다 — Link 가 위젯보다 먼저 클릭을 받아 페이지를 넘겨 버린다.
+ */
+export function ConsultButton({ summary, className, children }: { summary?: string; className?: string; children: React.ReactNode }) {
+  if (!summary) {
+    return (
+      <a href="/promo/consult" data-tskool-consult="expert" className={className}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <a
+      href="/promo/consult"
+      className={className}
+      onClick={(e) => {
+        if (openConsultExpert(summary)) e.preventDefault();
+      }}
+    >
+      {children}
+    </a>
+  );
+}
+
 export function ConsultCTA({ context }: { context?: string }) {
   return (
     <section className="container my-16">
@@ -88,7 +117,7 @@ export function ConsultCTA({ context }: { context?: string }) {
           {KAKAO_CHANNEL_URL && (
             <a href={KAKAO_CHANNEL_URL} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-[#FEE500] px-6 py-3 font-semibold text-[#191919] hover:brightness-95">카톡 상담</a>
           )}
-          <Link to="/promo/consult" className="rounded-lg border border-white/60 px-6 py-3 font-semibold text-white hover:bg-white/10">무료 입시 진단 신청</Link>
+          <ConsultButton className="rounded-lg border border-white/60 px-6 py-3 font-semibold text-white hover:bg-white/10">무료 입시 진단 신청</ConsultButton>
           <Link to="/promo/diagnosis" className="rounded-lg border border-white/60 px-6 py-3 font-semibold text-white hover:bg-white/10">1분 합격 가능성 진단</Link>
         </div>
       </div>

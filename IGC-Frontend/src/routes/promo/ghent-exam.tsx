@@ -5,7 +5,7 @@ import {
   FlaskConical, Languages, MonitorPlay, Sigma, Target, Timer, X,
 } from "lucide-react";
 import { Seo } from "@/components/seo";
-import { ConsultCTA, PageHeader } from "@/components/layout";
+import { ConsultButton, ConsultCTA, PageHeader } from "@/components/layout";
 import { Badge, IconCard, SectionHead, StatBand } from "@/components/ui";
 
 export const Route = createFileRoute("/promo/ghent-exam")({
@@ -100,9 +100,9 @@ function GhentExamClass() {
       />
 
       <div className="container flex flex-wrap gap-3">
-        <Link to="/promo/consult" className="inline-flex items-center gap-2 rounded-lg bg-igc-blue px-6 py-3 font-semibold text-white hover:bg-igc-navy">
+        <ConsultButton summary="[T IGC] 겐트대 입학시험 무료 진단 모의고사 신청" className="inline-flex items-center gap-2 rounded-lg bg-igc-blue px-6 py-3 font-semibold text-white hover:bg-igc-navy">
           무료 진단 모의고사 신청 <ArrowRight className="h-4 w-4" />
-        </Link>
+        </ConsultButton>
         <a href="#sample" className="inline-flex items-center gap-2 rounded-lg border px-6 py-3 font-semibold text-igc-navy hover:bg-slate-50">
           샘플 문항 풀어보기
         </a>
@@ -280,7 +280,7 @@ function SampleQuiz() {
             실제 시험은 20문항 중 14점이 합격선입니다. 샘플은 기초 문항이니, 실전 난이도의 무료 진단 모의고사로 현재 위치를 확인해 보세요.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <Link to="/promo/consult" className="rounded-lg bg-igc-blue px-5 py-2.5 text-sm font-semibold text-white hover:bg-igc-navy">무료 진단 모의고사 신청</Link>
+            <ConsultButton summary={`[T IGC] 겐트대 무료 진단 모의고사 신청 — 샘플 ${SAMPLE.length}문항 중 ${score}문항 정답`} className="rounded-lg bg-igc-blue px-5 py-2.5 text-sm font-semibold text-white hover:bg-igc-navy">무료 진단 모의고사 신청</ConsultButton>
             <button type="button" onClick={() => { setPicked({}); setGraded(false); }} className="rounded-lg border px-5 py-2.5 text-sm font-semibold text-igc-navy hover:bg-white">다시 풀기</button>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Seo, breadcrumbLd, canonicalUrl } from "@/components/seo";
-import { ConsultCTA } from "@/components/layout";
+import { ConsultButton, ConsultCTA } from "@/components/layout";
 import { Figure } from "@/components/ui";
 import { BLOG_POSTS, getUniversity, type BlogBlock } from "@/data/igc";
 
@@ -86,7 +86,7 @@ function BlogPost() {
             <Link to="/promo/universities/$uniId" params={{ uniId: post.uni }} className="rounded-lg border px-5 py-2 text-sm font-semibold text-igc-navy hover:bg-white">전형 요강·학과·마감일 보기</Link>
           )}
           <Link to="/promo/diagnosis" className="rounded-lg border px-5 py-2 text-sm font-semibold text-igc-navy hover:bg-white">내 경우엔? 1분 진단</Link>
-          <Link to="/promo/consult" className="rounded-lg bg-igc-blue px-5 py-2 text-sm font-semibold text-white hover:bg-igc-navy">무료 1:1 상담</Link>
+          <ConsultButton className="rounded-lg bg-igc-blue px-5 py-2 text-sm font-semibold text-white hover:bg-igc-navy">무료 1:1 상담</ConsultButton>
         </div>
       </article>
       <ConsultCTA />

@@ -2,9 +2,9 @@ import { daysUntil, useNow } from "@/lib/now";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CalendarClock, GraduationCap, Globe2, Sparkles, CalendarCheck, LineChart, ShieldCheck, PackageCheck, Phone, FlaskConical } from "lucide-react";
 import { Seo } from "@/components/seo";
-import { ConsultCTA } from "@/components/layout";
+import { ConsultButton, ConsultCTA } from "@/components/layout";
 import { StatBand } from "@/components/ui";
-import { UNIVERSITIES, DEADLINES, BLOG_POSTS } from "@/data/igc";
+import { UNIVERSITIES, DEADLINES, BLOG_POSTS, type Deadline } from "@/data/igc";
 import { UNI_PHOTOS } from "@/data/photos";
 
 export const Route = createFileRoute("/promo/")({
@@ -15,16 +15,18 @@ export const Route = createFileRoute("/promo/")({
 function Landing() {
   const now = useNow();
   const daysLeft = (iso: string) => daysUntil(iso, now);
-  const upcoming = [...DEADLINES]
-    .filter((d) => daysLeft(d.date) >= 0)
-    .sort((a, b) => +new Date(a.date) - +new Date(b.date))
-    .slice(0, 4);
+  // 대학마다 가장 가까운 마감 1건씩 — 5개 대학이 모두 같은 표에 보이게
+  const byDate = (a: Deadline, b: Deadline) => +new Date(a.date) - +new Date(b.date);
+  const upcoming = UNIVERSITIES.flatMap((u) => {
+    const next = DEADLINES.filter((d) => d.uni === u.id && daysLeft(d.date) >= 0).sort(byDate)[0];
+    return next ? [next] : [];
+  }).sort(byDate);
 
   return (
     <>
       <Seo
         title="인천글로벌캠퍼스(IGC) 입시 정보·컨설팅"
-        description="인천글로벌캠퍼스 5개 대학(스토니브룩·유타·조지메이슨·겐트·FIT) 전형·학비·2027 마감일 정보와, 국내 수시·정시까지 한 팀이 함께 설계하는 IGC 입시 컨설팅. 첫 대학 98만원, 에세이 첨삭 포함."
+        description="인천글로벌캠퍼스 5개 대학(스토니브룩·유타·조지메이슨·겐트·FIT) 전형·학비·2027 마감일 정보와, 국내 수시·정시까지 한 팀이 함께 설계하는 IGC 입시 컨설팅. 대학당 50만원, 컨설팅부터 원서접수까지 포함."
         path="/"
       />
 
@@ -43,9 +45,9 @@ function Landing() {
             보험으로 깔아 두고, 국내 원서는 소신 있게 쓰세요. 전형 선택부터 생기부 정리·에세이 첨삭·원서·마감까지 전부 맡아 드립니다.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/promo/consult" className="inline-flex items-center gap-2 rounded-lg bg-igc-blue px-6 py-3 font-semibold text-white hover:bg-igc-navy">
+            <ConsultButton className="inline-flex items-center gap-2 rounded-lg bg-igc-blue px-6 py-3 font-semibold text-white hover:bg-igc-navy">
               무료 입시 진단 신청 <ArrowRight className="h-4 w-4" />
-            </Link>
+            </ConsultButton>
             <Link to="/promo/diagnosis" className="rounded-lg border px-6 py-3 font-semibold text-igc-navy hover:bg-slate-50">
               1분 합격 가능성 진단
             </Link>
@@ -114,16 +116,16 @@ function Landing() {
 
       <section className="container py-14">
         <SectionTitle icon={<Globe2 className="h-5 w-5" />} title="IGC 5개 대학, 한눈에" sub="성격이 전혀 다른 5개 대학. 내 성적·전공에 맞는 곳을 찾으세요." />
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {UNIVERSITIES.map((u) => (
             <Link key={u.id} to="/promo/universities/$uniId" params={{ uniId: u.id }} className="group rounded-2xl border p-5 transition hover:border-igc-blue hover:shadow-md">
               <img src={UNI_PHOTOS[u.id]?.src} alt={`${u.shortName} 본교`} loading="lazy" className="mb-3 aspect-video w-full rounded-lg border object-cover" />
               <p className="text-xs text-muted-foreground">{u.country} · {u.rank}</p>
               <h3 className="mt-1 text-lg font-bold text-igc-navy">{u.shortName}</h3>
               <dl className="mt-3 space-y-1 text-sm text-foreground/80">
-                <div className="flex justify-between"><dt className="text-muted-foreground">결정 변수</dt><dd className="text-right font-medium">{u.decisiveFactor}</dd></div>
-                <div className="flex justify-between"><dt className="text-muted-foreground">내신 영향</dt><dd className="text-right">{u.gpaImpact}</dd></div>
-                <div className="flex justify-between"><dt className="text-muted-foreground">학비</dt><dd className="text-right">{u.tuition}</dd></div>
+                <div className="flex justify-between gap-2"><dt className="shrink-0 text-muted-foreground">결정 변수</dt><dd className="text-right font-medium">{u.decisiveFactor}</dd></div>
+                <div className="flex justify-between gap-2"><dt className="shrink-0 text-muted-foreground">내신 영향</dt><dd className="text-right">{u.gpaImpact}</dd></div>
+                <div className="flex justify-between gap-2"><dt className="shrink-0 text-muted-foreground">학비</dt><dd className="text-right">{u.tuition}</dd></div>
               </dl>
               <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-igc-blue group-hover:gap-2">상세 보기 <ArrowRight className="h-3.5 w-3.5" /></span>
             </Link>
@@ -133,7 +135,7 @@ function Landing() {
       </section>
 
       <section className="container py-14">
-        <SectionTitle icon={<CalendarClock className="h-5 w-5" />} title="다가오는 2027 원서 마감" sub="우선지원은 빠를수록 유리 — 정원 충원 시 조기 마감됩니다." />
+        <SectionTitle icon={<CalendarClock className="h-5 w-5" />} title="다가오는 2027 원서 마감" sub="5개 대학별로 가장 가까운 마감입니다. 우선지원은 빠를수록 유리 — 정원 충원 시 조기 마감됩니다." />
         <div className="mt-6 overflow-hidden rounded-2xl border">
           <table className="w-full text-sm">
             <thead className="bg-slate-50 text-left text-muted-foreground">
@@ -143,7 +145,7 @@ function Landing() {
               {upcoming.map((d, i) => (
                 <tr key={i} className="border-t">
                   <td className="p-3 font-medium">{d.uniName}</td>
-                  <td className="p-3 text-foreground/80">{d.term} · {d.stage}</td>
+                  <td className="p-3 text-foreground/80">{d.term} · {d.stage}{d.note && <span className="block text-xs text-muted-foreground">{d.note}</span>}</td>
                   <td className="p-3">{d.date}{d.estimated && <span className="ml-1 text-xs text-amber-600">(예상)</span>}</td>
                   <td className="p-3 text-right font-semibold text-igc-blue">D-{daysLeft(d.date)}</td>
                 </tr>

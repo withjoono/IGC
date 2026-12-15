@@ -28,17 +28,17 @@ export const PRERENDER_ROUTES: PrerenderRoute[] = [
   // /promo 는 canonical 이 루트(/)라서 sitemap 에서는 / 로만 노출
   { path: "/promo", inSitemap: false },
   { path: "/promo/universities" },
-  ...UNIVERSITIES.map((u) => ({ path: `/promo/universities/${u.id}`, lastmod: "2026-10-26" })),
-  { path: "/promo/deadlines" },
-  { path: "/promo/parallel", lastmod: "2026-11-11" },
-  { path: "/promo/pricing", lastmod: "2026-11-11" },
+  ...UNIVERSITIES.map((u) => ({ path: `/promo/universities/${u.id}`, lastmod: u.id === "sbu" || u.id === "fit" ? "2026-12-15" : "2026-10-26" })),
+  { path: "/promo/deadlines", lastmod: "2026-12-15" },
+  { path: "/promo/parallel", lastmod: "2026-12-15" },
+  { path: "/promo/pricing", lastmod: "2026-12-15" },
   { path: "/promo/diagnosis" },
-  { path: "/promo/english" },
+  { path: "/promo/english", lastmod: "2026-12-15" },
   { path: "/promo/ghent-exam" },
   { path: "/promo/apps" },
   { path: "/promo/blog" },
   ...BLOG_POSTS.map((p) => ({ path: `/promo/blog/${p.slug}`, lastmod: p.updated ?? p.date })),
-  { path: "/promo/consulting" },
+  { path: "/promo/consulting", lastmod: "2026-12-15" },
   { path: "/promo/cases" },
   { path: "/promo/consult" },
   { path: "/promo/igcclass" },
@@ -91,7 +91,7 @@ export function LLMS_TXT(site: string) {
 
 > 인천글로벌캠퍼스(IGC, 인천 송도) 5개 대학(겐트대·한국뉴욕주립대 스토니브룩·FIT·유타대 아시아캠퍼스·한국조지메이슨대)의 2027학년도 전형·학비·장학금·원서 마감일 정보와 입시 컨설팅. 운영: (주)거북스쿨(T스쿨). 국내 수시·정시와 IGC 지원을 한 팀이 함께 설계한다.
 
-- 컨설팅 비용: 첫 대학 98만원, 추가 대학당 48만원(에세이 첨삭·원서 제출·합격 후 절차 포함, 대학 전형료 별도). 에세이 대필은 하지 않는다.
+- 컨설팅 비용: 대학 1곳당 50만원(전략 컨설팅·에세이 첨삭·원서 작성과 접수·합격 후 절차 포함, 대학 전형료 별도). 에세이 대필은 하지 않는다.
 - IGC 대학 지원은 국내 수시 6회·정시 3회 제한에 포함되지 않는다.
 - 학비·장학·일정 수치는 각 대학 공식 자료 기준이며 페이지마다 출처와 확인일을 표기한다.
 - 상담: ${site}/promo/consult · 전화 010-2518-7139

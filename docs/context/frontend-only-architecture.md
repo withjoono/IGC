@@ -19,9 +19,14 @@ T IGC 는 과기원(`Kwakiwon`)·사관학교(`Sakwan`)·메디(`T_Medi`)와 같
 
 **자체 로그인·회원가입을 만들지 말 것.** 인증이 필요해지면 Hub 토큰교환 계약(client → Hub `/login?redirect=` → `sso_code` → backend 가 Hub `/auth/sso/verify-code`)을 따른다.
 
-## 유일한 백엔드 호출 지점 — 상담 신청 폼
+## 상담 신청 — 허브 공용 위젯으로 이전 (2026-12-02)
 
-`src/routes/promo/consult.tsx`
+이 앱 코드에는 더 이상 백엔드 호출이 없다. 상담·번호 받기는 T스쿨 공용 "거북이 안내 데스크"(허브 `consult-widget.js`)가 맡고,
+번호는 허브 `POST /consult/requests` → `hub_consult_request` 에 모인다. 붙이는 방식·버튼 규칙은 `AGENTS.md` 3번 참고.
+
+아래는 **옛 폼의 기록**이다(왜 걷어 냈는지 남겨 둔다).
+
+`src/routes/promo/consult.tsx` (2026-11 이전)
 
 ```ts
 async function onSubmit(e) {
@@ -72,7 +77,7 @@ proxy: { "/api-nest": { target: "http://localhost:4000", changeOrigin: true,
 /promo/universities             index, /$uniId   (ghent, sbu, utah, gmu, fit)
 /promo/deadlines  /promo/parallel  /promo/pricing  /promo/diagnosis
 /promo/english    /promo/apps      /promo/consulting  /promo/cases
-/promo/consult                  상담 신청 폼 (유일한 백엔드 호출)
+/promo/consult                  상담 신청 — 허브 위젯의 전화 받기 칸을 연다
 /promo/blog                     index, /$slug
 /promo/igcclass                 index, /study, /grade
 ```

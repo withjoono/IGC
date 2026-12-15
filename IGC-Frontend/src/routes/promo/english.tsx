@@ -10,10 +10,10 @@ export const Route = createFileRoute("/promo/english")({
 const PATHS = [
   { title: "수능영어로 대체", desc: "겐트대 2등급 / 조지메이슨 1등급 — 이미 본 시험이라 추가 부담 0.", tag: "수능영어", easy: "가장 쉬움" },
   { title: "Versant 자체시험", desc: "조지메이슨 57점. 집에서 보는 짧은 스피킹 테스트, 즉시 응시·빠른 결과.", tag: "조지메이슨", easy: "빠름" },
-  { title: "Duolingo", desc: "스토니브룩·유타·조지메이슨 110점. 온라인·저렴·집에서 응시.", tag: "3개교 인정", easy: "온라인" },
+  { title: "Duolingo", desc: "스토니브룩·유타·조지메이슨 110점, FIT 105점. 온라인·저렴·집에서 응시.", tag: "4개교 인정", easy: "온라인" },
   { title: "TOEIC 인정", desc: "유타대는 TOEIC 695점을 공식 어학 성적으로 인정하는 드문 대학.", tag: "유타대", easy: "국내 흔함" },
-  { title: "SAT/ACT 영어", desc: "4개교 모두 SAT/ACT 영어 섹션 점수로 대체 인정. 이미 있다면 그대로 활용.", tag: "4개교", easy: "재활용" },
-  { title: "점수가 전혀 없으면 → 조건부입학", desc: "SBU 공인영어 면제 / GMU Patriot Plus / 유타 영어집중과정(1년). 입학 후 이수로 해결.", tag: "조건부", easy: "무성적 가능" },
+  { title: "SAT/ACT 영어", desc: "겐트·스토니브룩·유타·조지메이슨은 SAT/ACT 영어 섹션 점수로 대체 인정(FIT는 불인정). 이미 있다면 그대로 활용.", tag: "4개교", easy: "재활용" },
+  { title: "점수가 전혀 없으면 → 조건부입학", desc: "SBU 공인영어 면제 / GMU Patriot Plus / 유타 영어집중과정(1년). 입학 후 이수로 해결. 단 FIT는 조건부입학이 없어 TOEFL 80·IELTS 6.5·Duolingo 105·PTE 53 중 하나가 꼭 필요합니다.", tag: "조건부", easy: "무성적 가능" },
 ];
 
 const DELEGATED = [
