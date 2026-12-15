@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Seo } from "@/components/seo";
 import { ConsultCTA, PageHeader } from "@/components/layout";
+import { SunyJungsiPerk } from "@/components/suny-jungsi-perk";
 import { DEADLINES, UNIVERSITIES, type UniId } from "@/data/igc";
 
 export const Route = createFileRoute("/promo/deadlines")({
@@ -53,6 +54,12 @@ function Deadlines() {
       </div>
       <p className="container mt-3 text-xs text-muted-foreground">※ 각 대학 공식 모집 일정 기준이며 바뀔 수 있습니다. 원서를 내기 전에 대학 공지를 다시 확인하세요.</p>
       {DEADLINES.some((d) => d.estimated) && <p className="container mt-1 text-xs text-muted-foreground">※ (예상) 표시는 대학이 2027 일정을 아직 발표하지 않아 직전 사이클 기준으로 잡은 날짜입니다. 확정 시 갱신됩니다.</p>}
+
+      {(filter === "all" || filter === "sbu" || filter === "fit") && (
+        <section className="container mt-10">
+          <SunyJungsiPerk id="jungsi" level={2} />
+        </section>
+      )}
 
       <ConsultCTA context="내 학기 마감일, 놓치지 않게 챙겨드립니다" />
     </>

@@ -103,3 +103,24 @@ export const SERVICE_FACTS = {
   essayRevisions: "대학마다 마감까지 횟수 제한 없이 봐 드립니다",
   online: "상담부터 에세이 첨삭, 원서 접수까지 전 과정을 온라인(전화·카톡·화상)으로 진행해 전국 어디서나 받을 수 있습니다",
 };
+
+/**
+ * 뉴욕주립대(한국뉴욕주립대 = 스토니브룩·FIT) 컨설팅 혜택 — 2026-12-16 사용자 결정.
+ * 뉴욕주립대 원서 기간이 국내 정시 원서 기간과 겹치므로, 뉴욕주립대 컨설팅을 받는 학생에게
+ * T정시 정시 이용권을 무료로 주고 정시 지원(가·나·다군 조합)도 같은 팀이 함께 가이드한다. 추가 비용 없음.
+ *
+ * - 화면: components/suny-jungsi-perk.tsx (대학 상세 sbu·fit, /promo/fit-consulting, /promo/parallel, /promo/deadlines)
+ * - 이용권 가격·사용 기간은 T정시(tjungsi.kr/promo) 공개 기준(2026-12-16 확인). 바뀌면 여기만 고친다.
+ * - `until` 이 지나면(정시 원서접수 마감) 카드가 저절로 숨는다. 다음 정시 시즌에 날짜만 바꾸면 다시 나온다.
+ */
+export const SUNY_JUNGSI_PERK = {
+  season: "2027학년도 정시",
+  passName: "T정시 정시 이용권",
+  passPrice: "정가 99,000원",
+  /** 이용권 사용 기한 = 정시 원서접수 마감일 (KST, 이날 끝까지 표시) */
+  until: "2027-01-07",
+  /** 국내 정시 일정 — 대교협 2027학년도 대입 일정 (parallel.tsx TIMELINE 과 같은 출처) */
+  applyWindow: "1월 4~7일",
+  resultBy: "2월 5일",
+  url: "https://tjungsi.kr/promo",
+};

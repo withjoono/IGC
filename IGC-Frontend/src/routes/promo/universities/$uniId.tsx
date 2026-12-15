@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Seo, breadcrumbLd } from "@/components/seo";
 import { ConsultCTA } from "@/components/layout";
 import { CampusPhoto } from "@/components/campus-photo";
+import { SunyJungsiPerk } from "@/components/suny-jungsi-perk";
 import { getUniversity, DEADLINES, BLOG_POSTS } from "@/data/igc";
 import { UNI_GUIDES } from "@/data/uni-guides";
 import { UNI_PHOTOS } from "@/data/photos";
@@ -273,6 +274,7 @@ function UniDetail() {
               ))}
             </ul>
             <Link to="/promo/deadlines" className="inline-block text-sm font-medium text-igc-blue hover:underline">5개 대학 마감일 한눈에 보기 →</Link>
+            {(u.id === "sbu" || u.id === "fit") && <SunyJungsiPerk id="jungsi" className="mt-6" />}
           </Section>
 
           {g?.faq.length ? (

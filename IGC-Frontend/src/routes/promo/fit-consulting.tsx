@@ -6,6 +6,7 @@ import {
 import { Seo } from "@/components/seo";
 import { ConsultButton, ConsultCTA, PageHeader } from "@/components/layout";
 import { Badge, IconCard, SectionHead, StatBand } from "@/components/ui";
+import { SunyJungsiPerk } from "@/components/suny-jungsi-perk";
 import { DEADLINES, getUniversity } from "@/data/igc";
 import { daysUntil, useNow } from "@/lib/now";
 
@@ -200,6 +201,11 @@ function FitConsulting() {
           ※ 원서 접수 시작 2026-10-19. 포트폴리오 제출 기한은 원서 제출 뒤 안내되는 FIT 가이드라인을 따릅니다.{" "}
           <a href={SUNY_FIT_TIMELINE} target="_blank" rel="noreferrer" className="text-igc-blue hover:underline">SUNY Korea 공식 일정</a>
         </p>
+      </section>
+
+      {/* 뉴욕주립대 컨설팅 혜택 — T정시 이용권 무료 + 정시 가이드 */}
+      <section className="container mt-14">
+        <SunyJungsiPerk id="jungsi" level={2} />
       </section>
 
       {/* 연계 */}

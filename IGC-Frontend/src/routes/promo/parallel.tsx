@@ -4,6 +4,7 @@ import { ShieldCheck, ArrowUpRight, ArrowRight, TriangleAlert, Layers, Graduatio
 import { Seo } from "@/components/seo";
 import { ConsultButton, ConsultCTA, PageHeader } from "@/components/layout";
 import { SectionHead, Badge } from "@/components/ui";
+import { SunyJungsiPerk } from "@/components/suny-jungsi-perk";
 
 export const Route = createFileRoute("/promo/parallel")({
   component: ParallelPage,
@@ -160,6 +161,7 @@ function DomesticTrack() {
             <p className="mt-1 text-sm text-muted-foreground">수시 6회·정시 3회 제한 밖. 수능 영어 등급으로 어학 요건을 채우는 대학도 있습니다.</p>
           </div>
         </div>
+        <SunyJungsiPerk id="suny-jungsi" className="mt-6" />
         <p className="mt-3 text-xs text-muted-foreground">국내 일정: 대교협 2027학년도 대입 일정 기준. 대학별 세부 일정은 각 대학 모집요강을 확인하세요. IGC 일정은 <Link to="/promo/deadlines" className="text-igc-blue hover:underline">마감 캘린더</Link> 참고.</p>
       </section>
 
