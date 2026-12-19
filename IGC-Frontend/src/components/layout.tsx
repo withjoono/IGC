@@ -15,6 +15,7 @@ const FAMILY_SITES = [
   { name: "T정시", desc: "정시 지원 전략", url: "https://tjungsi.kr/promo" },
   { name: "스터디플래너", desc: "마감 역산 학습 계획", url: "https://studyplanner.kr/promo" },
   { name: "모고모고", desc: "모의고사 성적 관리", url: "https://mogomogo.kr/promo" },
+  { name: "T글로벌", desc: "해외대학 8개국 유학 비교", url: "https://tglobal.kr/" },
   { name: "T스쿨", desc: "전체 서비스", url: "https://www.tskool.kr" },
 ];
 

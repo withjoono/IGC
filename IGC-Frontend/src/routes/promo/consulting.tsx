@@ -48,6 +48,9 @@ function Consulting() {
       <section className="container mt-14 grid gap-4 md:grid-cols-2">
         <div className="rounded-2xl border-2 border-igc-blue/20 bg-igc-blue/5 p-8">
           <SectionHead eyebrow="COST" title="컨설팅 비용은?" desc="대학 1곳당 50만원. 전형 설계·에세이 첨삭·원서 작성과 접수·합격 후 절차까지 모두 포함한 금액." />
+          <p className="mt-3">
+            <mark className="rounded bg-amber-300 px-2 py-0.5 text-sm font-bold text-igc-navy">기간 무제한 — 대학에 들어갈 때까지</mark>
+          </p>
           <Link to="/promo/pricing" className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-igc-blue hover:gap-2">
             비용·대행 범위 자세히 보기 <ArrowRight className="h-4 w-4" />
           </Link>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Phone, ArrowRight, Layers, Compass, FileEdit, Send, ClipboardCheck, Check, GraduationCap, ShieldAlert } from "lucide-react";
+import { Phone, ArrowRight, Layers, Compass, FileEdit, Send, ClipboardCheck, Check, GraduationCap, ShieldAlert, InfinityIcon } from "lucide-react";
 import { Seo } from "@/components/seo";
 import { ConsultButton, ConsultCTA, PageHeader, CONSULT_PHONE, CONSULT_TEL } from "@/components/layout";
 import { SectionHead } from "@/components/ui";
@@ -49,13 +49,13 @@ function Pricing() {
     <>
       <Seo
         title="컨설팅 비용 안내 — 대학당 50만원, 컨설팅부터 원서접수까지"
-        description="IGC 입시 컨설팅 요금. 대학 1곳당 50만원 — 전략 컨설팅·에세이 첨삭·원서 작성과 접수·합격 후 절차까지 포함. 학교당 수속형 업체와 총액 비교, 국내 수시·정시까지 한 팀 상담."
+        description="IGC 입시 컨설팅 요금. 대학 1곳당 50만원 — 전략 컨설팅·에세이 첨삭·원서 작성과 접수·합격 후 절차까지 포함, 기간은 대학 입학 때까지 무제한. 학교당 수속형 업체와 총액 비교, 국내 수시·정시까지 한 팀 상담."
         path="/promo/pricing"
       />
       <PageHeader
         badge="요금 안내 · 포함 항목 공개"
         title="대학당 50만원, 컨설팅부터 원서접수까지"
-        desc="지원하는 대학 1곳당 50만원. 전략 설계부터 에세이 첨삭, 원서 작성·접수, 합격 후 절차까지 모두 이 금액에 들어 있습니다."
+        desc="지원하는 대학 1곳당 50만원. 전략 설계부터 에세이 첨삭, 원서 작성·접수, 합격 후 절차까지 모두 이 금액에 들어 있고, 기간은 대학에 들어갈 때까지 무제한입니다."
       />
 
       {/* 핵심 가격 */}
@@ -70,6 +70,19 @@ function Pricing() {
             <p className="text-sm font-semibold text-igc-mint">이 금액에 포함</p>
             <p className="mt-2 text-2xl font-extrabold text-igc-navy">컨설팅부터 원서접수까지 전부</p>
             <p className="mt-2 text-sm text-muted-foreground">진단·전략 설계 + 에세이 첨삭 + 원서 작성·접수 + 합격 후 절차</p>
+          </div>
+        </div>
+
+        {/* 기간 무제한 강조 */}
+        <div className="mt-4 flex flex-col items-center gap-4 rounded-2xl border-2 border-amber-300 bg-amber-50 p-6 text-center md:flex-row md:justify-center md:text-left">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-amber-400 text-igc-navy">
+            <InfinityIcon className="h-8 w-8" aria-hidden="true" />
+          </div>
+          <div>
+            <p className="text-xl font-extrabold text-igc-navy md:text-2xl">
+              기간은 <mark className="rounded bg-amber-300 px-1.5 text-igc-navy">대학에 들어갈 때까지 무제한</mark>
+            </p>
+            <p className="mt-1 text-sm text-foreground/80">개월 수로 끊거나 기간 연장비를 받지 않습니다. 대학에 입학할 때까지 끝까지 함께합니다.</p>
           </div>
         </div>
       </section>
@@ -248,7 +261,7 @@ function Pricing() {
       {/* IGC 멘토링 구분 */}
       <section className="container mt-14">
         <div className="rounded-2xl border bg-slate-50 p-8">
-          <SectionHead eyebrow="함께 보면 좋아요" title="컨설팅(1회) + IGC 멘토링(4주 관리)은 별도입니다" desc="위 비용은 원서 사이클 1회 컨설팅입니다. 고1·고2부터 멘토가 플래너·생기북으로 관리받으려면 IGC 멘토링(4주 58만원)과 함께하면 효과가 큽니다." />
+          <SectionHead eyebrow="함께 보면 좋아요" title="컨설팅 + IGC 멘토링(4주 관리)은 별도입니다" desc="위 비용은 대학 입학 때까지 기간 제한 없이 진행하는 입시 컨설팅입니다. 고1·고2부터 멘토가 플래너·생기북으로 관리받으려면 IGC 멘토링(4주 58만원)과 함께하면 효과가 큽니다." />
           <Link to="/promo/igcclass" className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-igc-blue hover:gap-2">
             IGC 멘토링 보기 <ArrowRight className="h-4 w-4" />
           </Link>
@@ -279,6 +292,7 @@ function Pricing() {
             { q: "에세이 첨삭은 몇 번까지 해 주나요?", a: `${SERVICE_FACTS.essayRevisions}. 횟수 때문에 추가 비용이 붙지 않습니다.` },
             { q: "지방에 사는데 온라인으로 진행할 수 있나요?", a: `네. ${SERVICE_FACTS.online}.` },
             { q: "장학금 신청도 도와주나요?", a: "네. 스토니브룩·FIT처럼 원서와 함께 장학금을 신청해야 하는 대학이 많아, 원서 단계에서 대학별 장학 조건과 장학 에세이를 함께 준비합니다. 기본 비용에 포함됩니다." },
+            { q: "컨설팅 기간에 제한이 있나요?", a: "없습니다. 대학에 들어갈 때까지 기간 제한 없이 진행합니다. 몇 개월 단위로 끊거나 기간 연장 비용을 받지 않습니다." },
             { q: "에세이를 대신 써 주나요?", a: "아니요. 대필은 대학이 부정행위로 보고 합격 취소 사유가 될 수 있습니다. 주제·구성·첨삭을 1:1로 돕고, 글은 학생이 직접 씁니다." },
             { q: "전형료도 포함인가요?", a: "아니요. 각 대학이 부과하는 지원 전형료($65~80 등)는 실비로 별도이며, 대학에 직접 납부합니다." },
             { q: "어학 점수가 없어도 되나요?", a: "네. 수능영어·Versant·Duolingo 등 가장 쉬운 경로를 골라 접수까지 대행합니다. 학생은 공부만 하면 됩니다." },

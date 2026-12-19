@@ -35,6 +35,34 @@ function Section({ id, title, children }: { id: string; title: string; children:
   );
 }
 
+// 자매 사이트 T글로벌(tglobal.kr) — 8개국 해외대학 입시 비교. IGC 대신 본교·해외 대학에 직접 지원하는 길과 견줘 보게 한다.
+const TGLOBAL = "https://tglobal.kr";
+
+function GlobalCompare({ country }: { country: string }) {
+  const us = country === "미국";
+  return (
+    <aside className="rounded-2xl border bg-slate-50 p-5">
+      <p className="text-xs font-semibold text-igc-blue">T글로벌 · 해외대학 유학 비교</p>
+      <p className="mt-1 font-bold text-igc-navy">
+        {us ? "미국 본교에 바로 지원하는 것과 비교해 보기" : "유럽·영미권 대학에 바로 지원하는 것과 비교해 보기"}
+      </p>
+      <p className="mt-2 text-sm leading-relaxed text-foreground/80">
+        {us
+          ? "송도 캠퍼스는 국내에서 시작해 본교와 같은 학위를 받는 길이고, 본교 직접 지원은 4년 모두 미국에서 공부하는 길입니다. 미국 대학 학비·어학 요건·마감일은 T글로벌에서 비교해 보세요."
+          : "T글로벌은 미국·영국·독일 등 8개국 해외대학 입시를 국가별로 정리합니다. 학비가 사실상 없는 독일, 3년 학사인 영국과도 견줘 보세요."}
+      </p>
+      <a
+        href={us ? `${TGLOBAL}/country/us` : `${TGLOBAL}/`}
+        target="_blank"
+        rel="noopener"
+        className="mt-3 inline-block text-sm font-medium text-igc-blue hover:underline"
+      >
+        {us ? "T글로벌에서 미국 유학 비교 →" : "T글로벌에서 8개국 비교 →"}
+      </a>
+    </aside>
+  );
+}
+
 function Paras({ items }: { items?: string[] }) {
   if (!items?.length) return null;
   return (
@@ -251,6 +279,8 @@ function UniDetail() {
               <Paras items={g.homeCampus} />
             </Section>
           ) : null}
+
+          <GlobalCompare country={u.country} />
 
           {g?.careers?.length ? (
             <Section id="careers" title={`${u.shortName} 졸업 후 진로`}>
