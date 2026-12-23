@@ -80,6 +80,17 @@ function Consulting() {
       </section>
 
       <section className="container mt-14">
+        <Link to="/promo/projects" className="group flex flex-col gap-2 rounded-2xl border-2 border-igc-blue/20 p-6 transition hover:border-igc-blue md:flex-row md:items-center md:justify-between md:p-8">
+          <div>
+            <p className="text-sm font-semibold text-igc-blue">지원서 프로젝트 지도 · 별도 수업</p>
+            <h2 className="mt-1 text-lg font-bold text-igc-navy md:text-xl">자기소개서에 쓸 활동이 없다면, 프로젝트부터 만듭니다</h2>
+            <p className="mt-1 text-sm text-muted-foreground">전공과 이어지는 앱, 조사, 작품을 학생이 직접 만들도록 가르칩니다.</p>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-igc-blue group-hover:gap-2">전공별 예시 보기 <ArrowRight className="h-4 w-4" /></span>
+        </Link>
+      </section>
+
+      <section className="container mt-4">
         <Link to="/promo/checklist" className="group flex flex-col gap-2 rounded-2xl border-2 border-igc-blue/20 p-6 transition hover:border-igc-blue md:flex-row md:items-center md:justify-between md:p-8">
           <div>
             <p className="text-sm font-semibold text-igc-blue">학부모 체크리스트</p>

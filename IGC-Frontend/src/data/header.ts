@@ -19,6 +19,7 @@ export const HEADER_GROUPS: HeaderGroup[] = [
       { title: "마감 역산 학습 계획", description: "어학 공부와 시험 준비를 일간·주간 계획으로 나누세요.", app: "스터디플래너", url: "https://studyplanner.kr/promo", intro: true },
       { title: "IGC 준비 플래너 안내", description: "멘토링에서 학습 계획과 실행을 관리하는 방법을 확인하세요.", app: "T IGC", url: "/promo/igcclass/study" },
       { title: "겐트 입학시험 대비반", description: "선생님 온라인 강의와 실전 온라인 모의고사로 합격선 14점을 준비하세요.", app: "T IGC", url: "/promo/ghent-exam" },
+      { title: "지원서 프로젝트 지도", description: "전공과 이어지는 앱·조사·작품을 학생이 직접 만들고 자기소개서 소재로 정리하세요.", app: "T IGC", url: "/promo/projects" },
     ],
   },
   {

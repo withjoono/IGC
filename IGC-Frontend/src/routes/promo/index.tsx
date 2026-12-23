@@ -1,11 +1,12 @@
 import { daysUntil, useNow } from "@/lib/now";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, CalendarClock, GraduationCap, Globe2, Sparkles, CalendarCheck, LineChart, ShieldCheck, PackageCheck, Phone, FlaskConical, Palette } from "lucide-react";
+import { ArrowRight, CalendarClock, GraduationCap, Globe2, Sparkles, CalendarCheck, LineChart, ShieldCheck, PackageCheck, Phone, FlaskConical, Palette, Hammer } from "lucide-react";
 import { Seo } from "@/components/seo";
 import { ConsultButton, ConsultCTA } from "@/components/layout";
 import { StatBand } from "@/components/ui";
 import { UNIVERSITIES, DEADLINES, BLOG_POSTS, type Deadline } from "@/data/igc";
 import { UNI_PHOTOS } from "@/data/photos";
+import { PROJECT_COURSE, PROJECT_FIELDS } from "@/data/projects";
 
 export const Route = createFileRoute("/promo/")({
   component: Landing,
@@ -95,6 +96,31 @@ function Landing() {
             <h3 className="mt-1 text-lg font-bold text-igc-navy">수시·정시·IGC를 한 팀이</h3>
             <p className="mt-2 text-sm text-muted-foreground">IGC는 수시 6장·정시 3장 밖. 유학원·수시 학원·정시 상담을 따로 다니지 않고, 한 팀이 세 경로를 함께 짭니다.</p>
             <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-igc-navy group-hover:gap-2">수시·정시 병행 전략 <ArrowRight className="h-3.5 w-3.5" /></span>
+          </Link>
+        </div>
+      </section>
+
+      {/* 지원서 프로젝트 지도 — 상세는 /promo/projects, 문구 원본은 data/projects.ts */}
+      <section className="container break-keep pb-14">
+        <SectionTitle icon={<Hammer className="h-5 w-5" />} title="내신이 아쉽다면, 직접 만든 프로젝트로 보여주세요" sub="전공과 이어지는 앱, 조사, 작품을 학생이 직접 만들도록 선생님이 가르치고, 결과를 자기소개서 소재로 정리합니다." />
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {PROJECT_FIELDS.slice(0, 4).map((f) => (
+            <div key={f.id} className="rounded-2xl border p-5">
+              <h3 className="font-bold text-igc-navy">{f.name}</h3>
+              <ul className="mt-3 space-y-1.5 text-sm text-foreground/80">
+                {f.ideas.map((p) => (
+                  <li key={p.title} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-igc-blue" />{p.title}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div className="mt-4 flex flex-col gap-4 rounded-2xl bg-slate-50 p-5 md:flex-row md:items-center md:justify-between">
+          <p className="text-sm text-foreground/80">
+            프로젝트 1개에 {PROJECT_COURSE.sessions}회({PROJECT_COURSE.pace}). 주제를 정하고, 만들고, 실제로 써 본 뒤 달라진 점을 잽니다. 코딩을 몰라도, 이미 졸업했어도 시작할 수 있습니다.
+          </p>
+          <Link to="/promo/projects" className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-igc-blue hover:gap-2">
+            프로젝트 지도 자세히 보기 <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </section>

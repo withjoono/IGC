@@ -35,11 +35,12 @@ export const PRERENDER_ROUTES: PrerenderRoute[] = [
   { path: "/promo/diagnosis" },
   { path: "/promo/english", lastmod: "2026-12-15" },
   { path: "/promo/ghent-exam" },
-  { path: "/promo/fit-consulting", lastmod: "2026-12-15" },
+  { path: "/promo/fit-consulting", lastmod: "2026-12-23" },
+  { path: "/promo/projects", lastmod: "2026-12-23" },
   { path: "/promo/apps" },
   { path: "/promo/blog" },
   ...BLOG_POSTS.map((p) => ({ path: `/promo/blog/${p.slug}`, lastmod: p.updated ?? p.date })),
-  { path: "/promo/consulting", lastmod: "2026-12-15" },
+  { path: "/promo/consulting", lastmod: "2026-12-23" },
   { path: "/promo/cases", lastmod: "2026-12-15" },
   { path: "/promo/checklist", lastmod: "2026-12-15" },
   { path: "/promo/consult" },
@@ -111,6 +112,7 @@ ${uni}
 - [어학 경로](${site}/promo/english): 수능영어·Versant·Duolingo·TOEIC·SAT·ACT·조건부입학
 - [겐트 입학시험 대비반](${site}/promo/ghent-exam)
 - [송도 FIT 입시 컨설팅](${site}/promo/fit-consulting): 패션디자인 포트폴리오·패션경영 원서, 2027 가을학기 마감
+- [지원서 프로젝트 지도](${site}/promo/projects): 지원서에 쓸 전공 관련 프로젝트를 학생이 직접 만들도록 가르치는 수업. 전공별 예시·8회 과정·대학별로 쓰이는 서류. 대신 만들어 주지 않으며 생활기록부용이 아니다
 
 ## 가이드 글
 ${posts}

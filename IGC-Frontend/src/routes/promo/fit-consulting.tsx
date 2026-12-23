@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight, Briefcase, CalendarClock, ClipboardCheck, ExternalLink, FileText,
-  GraduationCap, Languages, Palette, PenLine, Scissors, ShieldCheck, Trophy,
+  GraduationCap, Hammer, Languages, Palette, PenLine, Scissors, ShieldCheck, Trophy,
 } from "lucide-react";
 import { Seo } from "@/components/seo";
 import { ConsultButton, ConsultCTA, PageHeader } from "@/components/layout";
@@ -220,6 +220,10 @@ function FitConsulting() {
             <Link to="/promo/parallel" className="flex items-start gap-3 rounded-xl border bg-white p-4 hover:border-igc-blue">
               <ShieldCheck className="mt-0.5 h-5 w-5 text-igc-blue" />
               <span className="text-sm"><b className="text-igc-navy">국내 수시·정시 병행</b> — FIT는 수시 6장·정시 3장 밖, 국내 패션 학과 원서와 함께 설계</span>
+            </Link>
+            <Link to="/promo/projects" className="flex items-start gap-3 rounded-xl border bg-white p-4 hover:border-igc-blue">
+              <Hammer className="mt-0.5 h-5 w-5 shrink-0 text-igc-blue" />
+              <span className="text-sm"><b className="text-igc-navy">지원서 프로젝트 지도</b> — 패션경영 자기소개서에 쓸 의류 판매, 매장 비교, 옷장 앱을 직접 만드는 별도 수업</span>
             </Link>
           </div>
           <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
